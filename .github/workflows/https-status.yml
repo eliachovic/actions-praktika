@@ -1,0 +1,10 @@
+name: HTTPS statuso patikra
+on: push
+
+jobs:
+ testas:
+  runs-on: ubuntu-latest
+  steps:
+   - uses: actions/checkout@v6
+     run: bash failai/https-status-test.sh
+     working-directory: failai
