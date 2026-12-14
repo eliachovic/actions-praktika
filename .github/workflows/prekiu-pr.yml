@@ -6,5 +6,4 @@ jobs:
   runs-on: ubuntu-lastest
   steps:
    - uses: actions/checkout@v6
-   - name: Paleisti prekiu testa
-     run: bash failai/prekes-testas.sh
+   - run: bash failai/prekes-testas.sh
