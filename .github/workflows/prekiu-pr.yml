@@ -3,7 +3,7 @@ on: push
 
 jobs:
  testas:
-  runs-on: ubuntu-lastest
+  runs-on: ubuntu-latest
   steps:
    - uses: actions/checkout@v6
    - run: bash failai/prekes-testas.sh
