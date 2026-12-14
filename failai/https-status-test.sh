@@ -16,7 +16,7 @@ fi
 
 ./failai/https-status.sh 500 >/dev/null || kodas="$?"
 
-if [[ "$kodas" -ne 1 ]]; then
+if [[ "$kodas" -eq 1 ]]; then
  echo "500 Patikra pavyko"
  ((pavyko++))
 else
