@@ -38,7 +38,7 @@ fi
 KLAIDA=$("$S" 2>&1 >/dev/null)
 KODAS=$?
 
-if [[ "$KLAIDA" == 'Naudojimas: pateik bent vieną prekę' ]]; then
+if [[ "$KLAIDA" == 'Naudojimas: pateik bent vieną produkta' ]]; then
   echo "✅ Instrukcija stderr sraute"
   PASS=$((PASS + 1))
 else
