@@ -7,5 +7,4 @@ jobs:
   steps:
    - uses: actions/checkout@v6
    - name: Paleisti prekiu testa
-     run: bash prekes-testas.sh
-     working-directory: failai
+     run: bash failai/prekes-testas.sh
