@@ -4,14 +4,24 @@ kodas=0
 pavyko=0
 klaida=0
 
-./failai/https-status.sh 20 2>/dev/null || kodas=$?
+./failai/https-status.sh 200 | kodas=$?
 
 if [[ "$kodas" -eq 0 ]]; then
- echo "patykra pavyko"
+ echo "200 patikra pavyko"
  ((pavyko++))
 else
- echo "patykra nepaviko"
+ echo "200 patikra nepaviko"
  ((klaida++))
 fi
 
+./failai/https-status.sh 500 | kodas=$?
+
+if [[ "$kodas" -ne 1 ]]; then
+ echo "500 Patikra pavyko"
+ ((pavyko++))
+else
+ echo "500 Patikra nepavyko"
+ ((klaida++))
+fi
 echo "Pavyko $pavyko / $((pavyko+klaida))"
+

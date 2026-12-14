@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 
 if [[ "$1" ==  200 ]]; then
- echo "Patikra pavyko"
+ echo "Paslauga veikia"
+ exit 0
 else
- echo "Patykra klaidinga"
+ echo "Paslauga neveikia"
  exit 1
 fi 
 
