@@ -9,7 +9,7 @@ FAIL=0
 
 
 # 1. Dvi prekės: visas tekstas ir kodas 0
-OUT=$("$S" Duona Batonas 2>/dev/null)
+OUT=$(bash "$S" Duona Batonas 2>/dev/null)
 KODAS=$?
 
 if [[ "$OUT" = $'Produktas: Duona\nProduktas: Batonas' && $KODAS -eq 0 ]]; then
@@ -23,7 +23,7 @@ fi
 
 
 # 2. Be argumento: stdout tuščias, kodas 2
-OUT=$("$S" 2>/dev/null)
+OUT=$(bash "$S" 2>/dev/null)
 KODAS=$?
 
 if [[ -z "$OUT" && $KODAS -eq 2 ]]; then
@@ -35,7 +35,7 @@ else
 fi
 
 # 3. Be argumento: instrukcija stderr sraute
-KLAIDA=$("$S" 2>&1 >/dev/null)
+KLAIDA=$(bash "$S" 2>&1 >/dev/null)
 KODAS=$?
 
 if [[ "$KLAIDA" == 'Naudojimas: pateik bent vieną produkta' ]]; then
