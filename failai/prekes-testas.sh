@@ -12,7 +12,7 @@ FAIL=0
 OUT=$("$S" Duona Batonas 2>/dev/null)
 KODAS=$?
 
-if [[ "$OUT" = $'Prekė: Duona\nPrekė: Batonas' ]]; then
+if [[ "$OUT" = $'Prekė: Duona\nPrekė: Batonas' && $KODAS -eq 0 ]]; then
   echo "✅ Dvi prekės"
   PASS=$((PASS + 1))
 else
@@ -26,7 +26,7 @@ fi
 OUT=$("$S" 2>/dev/null)
 KODAS=$?
 
-if [[ -z "$OUT" ]]; then
+if [[ -z "$OUT" && $KODAS -eq 2 ]]; then
   echo "✅ Be argumento veikia"
   PASS=$((PASS + 1))
 else
