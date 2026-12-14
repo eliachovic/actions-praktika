@@ -1,0 +1,9 @@
+name: Prekiu PR patikra
+on: push
+
+jobs:
+ testas:
+  runs-on: ubuntu-lastest
+  steps:
+   - uses: actions/checkout@v6
+   - run: bash failai/prekes-testas.sh
