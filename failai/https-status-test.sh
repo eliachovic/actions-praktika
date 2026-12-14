@@ -4,7 +4,7 @@ kodas=0
 pavyko=0
 klaida=0
 
-./failai/https-status.sh 200 >/dev/null || kodas="$?"
+bash failai/https-status.sh 200 >/dev/null || kodas="$?"
 
 if [[ "$kodas" -eq 0 ]]; then
  echo "200 patikra pavyko"
@@ -14,7 +14,7 @@ else
  ((klaida++))
 fi
 
-./failai/https-status.sh 500 >/dev/null || kodas="$?"
+bash failai/https-status.sh 500 >/dev/null || kodas="$?"
 
 if [[ "$kodas" -eq 1 ]]; then
  echo "500 Patikra pavyko"
