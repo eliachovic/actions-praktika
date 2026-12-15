@@ -1,0 +1,10 @@
+name: vaisiai testas
+on: push
+
+jobs:
+ testas:
+  runs-on: ubuntu-latest
+  steps:
+   - uses: actions/checkout@v6
+   - run: bash vaisiai-testas.sh
+   
