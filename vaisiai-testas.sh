@@ -8,7 +8,7 @@ S=./vaisiai.sh
 OUT=$(bash "$S" Obuolys Burokas)
 KODAS=$?
 
-if [[ "$OUT" == $'Pasirinktas vaisius: Obuolys\nPasirinktas vaisius: Burokas' ]] && [[ "$KODAS" -eq 0 ]]; then
+if [[ "$OUT" == $'Vaisius: Obuolys\nVaisius: Burokas' ]] && [[ "$KODAS" -eq 0 ]]; then
  echo "✅ Du vaisiai"
  ((PASS++))
  exit 0
